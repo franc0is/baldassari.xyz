@@ -70,7 +70,12 @@
         {% endif %}
         
         <link rel="canonical" href="{{ url | safe }}">
-        {% if image %}<link rel="shortcut icon" type="image/x-icon" href="{{ get_url(path=config.extra.logo, trailing_slash=false) }}">{% endif %}
+        {% if config.extra.icon %}
+        {% set icon_dir = "icons/" ~ config.extra.icon %}
+        <link rel="icon" href="{{ get_url(path=icon_dir ~ "/favicon.ico", trailing_slash=false, cachebust=true) }}" sizes="16x16 32x32 48x48">
+        <link rel="icon" type="image/png" href="{{ get_url(path=icon_dir ~ "/icon.png", trailing_slash=false, cachebust=true) }}" sizes="512x512">
+        <link rel="apple-touch-icon" href="{{ get_url(path=icon_dir ~ "/apple-touch-icon.png", trailing_slash=false, cachebust=true) }}">
+        {% endif %}
         <script type="application/ld+json">
             {
                 {% if description %}"description":"{{ description | safe }}",{% endif %}

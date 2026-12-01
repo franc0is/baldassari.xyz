@@ -27,6 +27,8 @@ theme = "github-light"
 [extra]
 # Put all your custom variables here
 list_pages = true
+# Favicon: a folder in static/icons/
+icon = "clover"
 no_list_date = true
 
 footer_nav = [
