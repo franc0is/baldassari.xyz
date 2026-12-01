@@ -1,0 +1,20 @@
+#!/bin/sh
+# Run the checked-in Zola build for this machine.
+#
+# Zola v0.23.6, the official release builds from
+# https://github.com/getzola/zola/releases/tag/v0.23.6
+#   darwin-arm64/  zola-v0.23.6-aarch64-apple-darwin.tar.gz
+#                  sha256 cbffbd29b3f59c3f52633507c8cb945a7a02d8b1399b43b235f5932912297aa3
+#   linux-amd64/   zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz
+#                  sha256 8f5132b3522412d04e395e0b25f6d68613ad272a873e54a2b3ebf664873024a4
+# Zola's licences are in LICENSE and LICENSE-MIT next to this script.
+set -eu
+dir=$(cd "$(dirname "$0")" && pwd)
+case "$(uname -s)-$(uname -m)" in
+	Darwin-arm64) exec "$dir/darwin-arm64/zola" "$@" ;;
+	Linux-x86_64) exec "$dir/linux-amd64/zola" "$@" ;;
+	*)
+		echo "bin/zola: no checked-in Zola build for $(uname -s)-$(uname -m)" >&2
+		exit 1
+		;;
+esac

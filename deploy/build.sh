@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "==> zola build"
-zola build
+./bin/zola build
 
 CADDY_VERSION=2.8.4
 CADDY_BIN=/tmp/caddy-${CADDY_VERSION}-linux-amd64
