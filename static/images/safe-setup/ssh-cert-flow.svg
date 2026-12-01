@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="#fff"/>
+
+  <!-- actors -->
+  <g text-anchor="middle">
+    <rect x="10" y="10" width="140" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="80" y="31" font-size="14" font-weight="bold">app VM</text>
+    <text x="80" y="47" font-size="11" fill="#666">sshd trusts CA</text>
+
+    <rect x="170" y="10" width="140" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="240" y="31" font-size="14" font-weight="bold">agent</text>
+    <text x="240" y="47" font-size="11" fill="#666">dev VM, own key</text>
+
+    <rect x="330" y="10" width="140" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="400" y="31" font-size="14" font-weight="bold">hub</text>
+    <text x="400" y="47" font-size="11" fill="#666">SSH CA</text>
+
+    <rect x="490" y="10" width="140" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="560" y="31" font-size="14" font-weight="bold">phone</text>
+    <text x="560" y="47" font-size="11" fill="#666">ntfy, 2FA</text>
+  </g>
+
+  <!-- lifelines -->
+  <g stroke="#999" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="80" y1="56" x2="80" y2="465"/>
+    <line x1="240" y1="56" x2="240" y2="465"/>
+    <line x1="400" y1="56" x2="400" y2="465"/>
+    <line x1="560" y1="56" x2="560" y2="465"/>
+  </g>
+
+  <g font-size="12" text-anchor="middle">
+    <!-- 1 -->
+    <line x1="242" y1="95" x2="398" y2="95" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="320" y="87">1. public key</text>
+
+    <!-- 2 -->
+    <line x1="402" y1="145" x2="558" y2="145" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="480" y="137">2. ntfy: approve?</text>
+
+    <!-- 3 -->
+    <rect x="490" y="178" width="140" height="30" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="560" y="197">3. 2FA, tap</text>
+
+    <!-- 4 -->
+    <line x1="558" y1="245" x2="402" y2="245" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="480" y="237">4. approved</text>
+
+    <!-- 5 -->
+    <rect x="330" y="278" width="140" height="30" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="400" y="297">5. sign the key</text>
+
+    <!-- 6 -->
+    <line x1="398" y1="345" x2="242" y2="345" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="320" y="337">6. cert: 1 VM, 30m</text>
+
+    <!-- 7 -->
+    <line x1="238" y1="395" x2="82" y2="395" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="160" y="387">7. ssh with cert</text>
+
+    <!-- 8 -->
+    <rect x="10" y="428" width="140" height="30" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="80" y="447">8. checks CA sig</text>
+  </g>
+</svg>
