@@ -105,3 +105,71 @@ img {
 }
 
 nav, .taxonomies { text-align: center; }
+
+// Footnotes (config: markdown.bottom_footnotes = true)
+.footnote-reference {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: thin solid black;
+  font-size: 0.85rem;
+
+  li { margin: 0.3rem 0; }
+  p { margin: 0; }
+}
+
+// Floating table of contents, in the right margin on wide screens only.
+// Sticky rather than fixed: the dark-mode `filter` on body would break `fixed`.
+.toc-float { display: none; }
+
+@media (min-width: 1200px) {
+  .page-content { position: relative; }
+
+  .toc-float {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 3rem);
+    width: 220px;
+
+    nav {
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .toc-title {
+      margin: 0 0 0.5rem;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul ul { padding-left: 1rem; }
+
+    li { margin: 0.3rem 0; }
+
+    a {
+      color: #666;
+      text-decoration: none;
+
+      &:hover {
+        color: black;
+        text-decoration: underline;
+      }
+    }
+  }
+}

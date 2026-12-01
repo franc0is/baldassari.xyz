@@ -16,6 +16,10 @@ theme = "no-style-please"
 # Enable Atom Feed
 generate_feeds = true
 
+[markdown]
+# Collect footnotes at the end of the page, with links back to the text
+bottom_footnotes = true
+
 [markdown.highlighting]
 theme = "github-light"
 

@@ -8,6 +8,10 @@
 
 {% block content %}
 
+{% if page.extra?.ai_note %}
+<p class="ai-note"><em>{{ page.extra.ai_note }}</em></p>
+{% endif %}
+
 {% if page.toc and page.extra.add_toc %}
 Table of contents
 <ul>
@@ -26,6 +30,28 @@ Table of contents
     </li>
 {% endfor %}
 </ul>
+{% endif %}
+
+{% if page.toc | length > 1 %}
+<aside class="toc-float" aria-label="Table of contents">
+<nav>
+<p class="toc-title">Contents</p>
+<ul>
+{% for h1 in page.toc %}
+    <li>
+        <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+        {% if h1.children %}
+            <ul>
+                {% for h2 in h1.children %}
+                    <li><a href="{{ h2.permalink | safe }}">{{ h2.title }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+</nav>
+</aside>
 {% endif %}
 
 {{ page.content | safe }}
